@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Subscription Allowance</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">SUBSCRIPTION ALLOWANCE</p>
+          <h1>Weekly AI usage</h1>
+        </div>
+        <button id="refresh" type="button">Refresh</button>
+      </header>
+
+      <p id="status" role="status">Loading current allowances…</p>
+      <section id="cards" aria-label="Subscription usage"></section>
+
+      <footer>
+        Checks every 15 minutes while Chrome is running. No prompts are sent.
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

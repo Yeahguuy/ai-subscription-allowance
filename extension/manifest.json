@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AI Subscription Allowance",
+  "version": "1.1.0",
+  "description": "Shows remaining ChatGPT, Claude, and Gemini subscription usage from their signed-in usage pages.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "http://127.0.0.1:4011/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "AI Subscription Allowance",
+    "default_popup": "popup.html"
+  }
+}
