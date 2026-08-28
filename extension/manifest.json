@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI Subscription Allowance",
-  "version": "1.1.0",
-  "description": "Shows remaining ChatGPT, Claude, and Gemini subscription usage from their signed-in usage pages.",
+  "version": "1.2.0",
+  "description": "Shows remaining ChatGPT, Claude, Gemini and Copilot subscription usage from their signed-in usage pages.",
   "permissions": [
     "alarms",
     "storage",
@@ -13,6 +13,7 @@
     "https://chatgpt.com/*",
     "https://claude.ai/*",
     "https://gemini.google.com/*",
+    "https://github.com/settings/*",
     "http://127.0.0.1:4011/*"
   ],
   "background": {

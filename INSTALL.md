@@ -60,6 +60,7 @@ Sign into these services in Chrome using your normal browser sessions:
 - [ChatGPT](https://chatgpt.com/)
 - [Claude](https://claude.ai/)
 - [Gemini](https://gemini.google.com/)
+- [GitHub](https://github.com/) (for Copilot, which works on the free plan too)
 
 Then click the **AI Subscription Allowance** Chrome button and click
 **Refresh**. The check can take up to a minute because the providers are checked

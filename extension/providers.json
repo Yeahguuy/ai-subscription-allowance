@@ -1,0 +1,113 @@
+{
+  "_readme": [
+    "Provider registry. Adding an AI service does not require touching any code.",
+    "Copy a block, set the url and the anchor labels, reload the extension.",
+    "",
+    "anchor        exact line text on the usage page that sits just above the percentage",
+    "match         'exact' (default) or 'regex' if anchor is a regular expression",
+    "span          how many lines after the anchor to search for 'N% used' / 'N% remaining'",
+    "primary       the number shown big in the widget, normally the weekly allowance",
+    "session       optional second number, normally the current session or rolling window",
+    "limitBanner   phrases that mean 'you are cut off right now', used for free plans",
+    "              that publish no percentage at all. Matched against page text only,",
+    "              never against conversation content.",
+    "enabled       false keeps a template in the file without requesting permissions",
+    "hostPermission must also be added to manifest.json before enabling a provider."
+  ],
+  "providers": [
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT / Codex",
+      "enabled": true,
+      "url": "https://chatgpt.com/?no_universal_links=1#settings/Usage",
+      "urlPattern": "https://chatgpt.com/*",
+      "primary": { "anchor": "\\bWeekly(?: usage)? limit\\b", "match": "regex", "span": 8 },
+      "limitBanner": [
+        "you've reached your limit",
+        "you have reached your limit",
+        "message limit reached",
+        "upgrade to continue"
+      ],
+      "hint": "Open ChatGPT Settings > Usage once, then refresh"
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "enabled": true,
+      "url": "https://claude.ai/new#settings/usage",
+      "urlPattern": "https://claude.ai/*",
+      "primary": { "anchor": "All models", "span": 7 },
+      "session": { "anchor": "Current session", "span": 7 },
+      "secondary": { "anchor": "Fable", "span": 7, "label": "Fable" },
+      "limitBanner": [
+        "you are out of free messages",
+        "message limit reached",
+        "your limit will reset at",
+        "you've hit your usage limit"
+      ],
+      "hint": "Open Claude Settings > Usage once, then refresh"
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "enabled": true,
+      "url": "https://gemini.google.com/usage",
+      "urlPattern": "https://gemini.google.com/*",
+      "primary": { "anchor": "Weekly limit", "span": 7 },
+      "session": { "anchor": "Current usage", "span": 7 },
+      "limitBanner": [
+        "you've reached your limit",
+        "limit reached",
+        "try again later"
+      ],
+      "hint": "Open Gemini Settings > Usage limits once, then refresh"
+    },
+    {
+      "id": "copilot",
+      "label": "GitHub Copilot",
+      "enabled": true,
+      "url": "https://github.com/settings/copilot/features",
+      "urlPattern": "https://github.com/settings/*",
+      "primary": { "anchor": "Included credits", "span": 6 },
+      "session": { "anchor": "Inline suggestions", "span": 6 },
+      "limitBanner": [
+        "you've used all of your included credits",
+        "monthly limit reached"
+      ],
+      "hint": "Open GitHub Settings > Copilot once, then refresh"
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor",
+      "enabled": false,
+      "_note": "Template only. Sign into cursor.com, open the usage tab, and correct the anchor to the exact line above the percentage. Then set enabled true and add https://cursor.com/* to host_permissions.",
+      "url": "https://cursor.com/dashboard?tab=usage",
+      "urlPattern": "https://cursor.com/*",
+      "primary": { "anchor": "Included usage", "span": 8 },
+      "limitBanner": ["you've hit your usage limit", "usage limit reached"],
+      "hint": "Open the Cursor dashboard usage tab once, then refresh"
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity",
+      "enabled": false,
+      "_note": "Template only. Perplexity renders settings in a modal, so the anchor needs checking against the live page before enabling.",
+      "url": "https://www.perplexity.ai/settings/account",
+      "urlPattern": "https://www.perplexity.ai/*",
+      "primary": { "anchor": "Pro searches", "span": 8 },
+      "limitBanner": ["you've reached your daily limit", "limit reached"],
+      "hint": "Open Perplexity Settings > Account once, then refresh"
+    },
+    {
+      "id": "grok",
+      "label": "Grok",
+      "enabled": false,
+      "_note": "Template only. grok.com/settings returns 404, so the real usage route needs finding before enabling.",
+      "url": "https://grok.com/",
+      "urlPattern": "https://grok.com/*",
+      "primary": { "anchor": "Usage", "span": 10 },
+      "limitBanner": ["you've reached your limit", "limit reached"],
+      "hint": "Find the Grok usage page, correct the url and anchor, then enable"
+    }
+  ]
+}

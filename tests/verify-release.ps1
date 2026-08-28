@@ -15,6 +15,7 @@ $requiredFiles = @(
     'LICENSE',
     'extension\manifest.json',
     'extension\service-worker.js',
+    'extension\providers.json',
     'extension\popup.html',
     'extension\popup.css',
     'extension\popup.js',
@@ -45,12 +46,13 @@ if (Test-Path -LiteralPath $manifestPath) {
             'https://chatgpt.com/*',
             'https://claude.ai/*',
             'https://gemini.google.com/*',
+            'https://github.com/settings/*',
             'http://127.0.0.1:4011/*'
         )
         foreach ($hostPermission in $manifest.host_permissions) {
             Assert-True ($hostPermission -in $allowedHosts) "Unexpected host permission: $hostPermission"
         }
-        Assert-True ($manifest.host_permissions.Count -eq $allowedHosts.Count) 'Manifest must contain only the four documented host permissions.'
+        Assert-True ($manifest.host_permissions.Count -eq $allowedHosts.Count) 'Manifest must contain only the documented host permissions.'
     }
 }
 

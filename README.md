@@ -1,7 +1,8 @@
 # AI Subscription Allowance
 
 A tiny Windows dashboard that shows how much weekly usage remains for
-ChatGPT/Codex, Claude, and Gemini.
+ChatGPT/Codex, Claude, Gemini, and GitHub Copilot, and tells you when you are
+on pace to run out before your allowance resets.
 
 ![AI Subscription Allowance preview](docs/widget-preview.svg)
 
@@ -14,12 +15,25 @@ signed-in provider usage pages.
 
 ## What it shows
 
-- Remaining ChatGPT/Codex usage
-- Remaining Claude usage
-- Remaining Gemini usage
+- Remaining ChatGPT/Codex, Claude, Gemini, and GitHub Copilot usage
+- Your lowest allowance as one big number, so a glance is enough
 - A live countdown until each allowance resets
+- **Pace warning.** Knowing you are at 14% with three hours left still leaves
+  you doing arithmetic, so the app fits the slope of your recent usage and says
+  either `~41m left at this pace` or `resets before you run out`
+- **Maxed out.** Free plans mostly publish no percentage at all, so when a
+  provider says you are cut off, the row reads `maxed` instead of going blank
 
 The compact dark dashboard refreshes every 15 minutes while Chrome is running.
+
+## Adding another AI service
+
+Providers are data, not code. Open `extension/providers.json`, copy a block, set
+the usage page URL and the label that sits just above the percentage, add the
+matching host to `host_permissions` in `manifest.json`, and reload the
+extension. Templates for Cursor, Perplexity, and Grok are already in the file,
+disabled, with notes on what still needs checking. Pull requests that enable one
+are very welcome.
 
 ## Beginner setup
 
@@ -32,7 +46,7 @@ The compact dark dashboard refreshes every 15 minutes while Chrome is running.
 5. Turn on **Developer mode** in the upper-right corner.
 6. Click **Load unpacked** and select the extracted `extension` folder.
 7. Pin **AI Subscription Allowance** from Chrome's Extensions menu.
-8. Make sure you are signed into ChatGPT, Claude, and Gemini in Chrome.
+8. Make sure you are signed into ChatGPT, Claude, Gemini, and GitHub in Chrome.
 9. Click the extension and choose **Refresh**.
 
 Double-click **AI Allowance Dashboard** on your Windows desktop whenever you
