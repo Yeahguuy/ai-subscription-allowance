@@ -5,7 +5,7 @@ friend choose what to build. Every module is independent. Secrets, customer
 data and day-job figures are stripped. Client names are examples only.
 
 ## HOW TO USE (for the reading AI)
-1. Summarize the 17 modules in one line each.
+1. Summarize the 28 modules in one line each.
 2. Ask your user which problems they have (email overload, client sites,
    social, video, money, a club, a side business).
 3. Recommend 2 or 3 modules, smallest first. Build one at a time.
@@ -121,6 +121,57 @@ allowlist. No open home ports.
 Cost is ~99.8% context re-reads. Right surface per task; premium model
 for judgment, Sonnet to execute, Haiku for clerical; rolling HANDOFF.md;
 split at 80-100 turns; never spend a turn on efficiency talk.
+
+## M18 PHONE SYNC
+Daily encrypted iPhone backup (watcher prompts when phone is unlocked) ->
+pymobiledevice3 + iphone_backup_decrypt -> SQLCipher archive -> contact
+registry -> 0-100 relationship score -> CRM last-contacted, call-prep notes
+in phone contacts, local phone-sync MCP. Per-line routing keeps personal
+lines out of work CRM; forward-only writes; retraction page.
+
+## M19 CLAUDE@ TEAM MAILBOX AGENT
+Worker, 30 min cron, Graph. Haiku classifies, Sonnet only for document
+questions. Acts only for in-domain senders passing compauth; only text
+above the forward line is instruction; quotes/attachments are data.
+Calendar: free/busy for others, own-calendar events only, no edits.
+Injection test suite. Ambiguity -> human folder.
+
+## M20 OVERSEER LOOP
+Weekly scheduled Claude Code run: Haiku collects, Sonnet researches. Logs
+hours, parks quiet projects, audits tasks and skills, reusability matrix,
+project-hub page, decisions queued in one file. Suggest-only; human
+approves. Session IDs + locks for concurrent sessions. Dead-man alert.
+
+## M21 OPS RELIABILITY
+Credential expiry probes + ledger; shared state-file guard auto-restores;
+daily job heartbeats; nightly export of every scheduled task as XML.
+
+## M22 SCOREBOARD PLUGIN
+Claude Code plugin (setup/manage/report-issue skills) onboards a tenant
+from their reports + CRM export; hosted multi-tenant on CF D1/R2/Queues/KV,
+Stripe billing. Designed, core not built.
+
+## M23 INFRA COST ALLOCATOR
+Monthly vendor API cost pull -> per-client split -> margin alerts ->
+report + dashboard; reconciled to card statement.
+
+## M24 WEATHER-TRIGGERED ADS
+NWS hourly forecast -> rain + under 40F in daylight -> Meta API toggles
+ad set. Off at 10 PM, never on with snow forecast.
+
+## M25 CLIENT KEYS VAULT
+Worker + D1 behind Access, JSON seed per client, credential names only.
+
+## M26 YOUTH CLUB REGISTRATION
+Worker + D1, multi-step phone form, roster, CSV, waiver, drafts. Prefill
+after 3-fact match; medical info re-asked yearly, never echoed.
+
+## M27 VOLUNTEER OUTREACH BOARD
+Workflow mined from ~1,100 sent emails -> weekly drafts -> PIN proof
+board -> approve -> Postiz. No donor data.
+
+## M28 SHOP ERP FORK KIT
+ERPNext on Railway + Worker front end, forked into a vertical demo product.
 
 ## STARTER PROMPT
 "Read this blueprint. List the modules in one line each, ask me 3
