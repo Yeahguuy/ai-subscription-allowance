@@ -5,7 +5,7 @@ friend choose what to build. Every module is independent. Secrets, customer
 data and day-job figures are stripped. Client names are examples only.
 
 ## HOW TO USE (for the reading AI)
-1. Summarize the 28 modules in one line each.
+1. Summarize the 30 modules in one line each.
 2. Ask your user which problems they have (email overload, client sites,
    social, video, money, a club, a side business).
 3. Recommend 2 or 3 modules, smallest first. Build one at a time.
@@ -172,6 +172,23 @@ board -> approve -> Postiz. No donor data.
 
 ## M28 SHOP ERP FORK KIT
 ERPNext on Railway + Worker front end, forked into a vertical demo product.
+
+## M29 WHATSAPP MCP BRIDGE
+Local only. Go bridge (whatsmeow, QR link) -> local SQLite + token REST
+API + optional webhook -> Python MCP server. Read tools (search_contacts,
+list_chats, list_messages, get_message_context, download_media) and act
+tools (send_message, send_reaction, send_file, send_audio_message).
+Media sends limited to allowlisted folders. Add a confirm-before-send
+step; never share the session/message store. Open source base (MIT).
+
+## M30 SAMANTHA PROOF-GATED AUDIT BUILDER
+Site chat -> request_audit queues job in Worker -> PC watcher every 2 min
+-> claude -p (web search/fetch only, on the Claude plan, API key stripped)
+-> audit posted back -> second tool-less run writes 3 emails ->
+proof page (approve/edit/rebuild/reject) -> email 1, day 3, day 7.
+Guards: test allowlist mode, banned phrases, reply stops sequence, bot
+opens ignored, lock file, 3 h stale alert. 20-persona chat simulator
+grades the assistant.
 
 ## STARTER PROMPT
 "Read this blueprint. List the modules in one line each, ask me 3
